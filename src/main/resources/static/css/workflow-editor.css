@@ -1,0 +1,476 @@
+/* FlowForge-Style Workflow Editor */
+
+/* Base Layout */
+body {
+  overflow: hidden;
+  background: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.container-fluid {
+  height: calc(100vh - 56px);
+  overflow: hidden;
+}
+
+.row {
+  height: 100%;
+  margin: 0;
+}
+
+/* Left Sidebar - Node Palette */
+.node-palette {
+  height: 100%;
+  overflow-y: auto;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 20px 16px;
+}
+
+.node-palette h5 {
+  color: #111827;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.node-item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: grab;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.node-item:hover {
+  background: #f9fafb;
+  border-color: #3b82f6;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+.node-item:active {
+  cursor: grabbing;
+}
+
+.node-item i {
+  color: #3b82f6;
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.node-item p {
+  margin: 4px 0 0 0;
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Center - Workflow Canvas */
+.workflow-canvas {
+  position: relative;
+  height: 100%;
+  background: #fafbfc;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: auto;
+}
+
+.canvas-header {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.canvas-header .btn-group {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.canvas-header .btn {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border: none;
+  border-right: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #6b7280;
+  transition: all 0.15s;
+}
+
+.canvas-header .btn:last-child {
+  border-right: none;
+}
+
+.canvas-header .btn:hover {
+  background: #f9fafb;
+  color: #111827;
+}
+
+.canvas-header .btn.active {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.connections-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nodes-container {
+  position: relative;
+  min-height: calc(100% - 60px);
+  padding: 40px;
+  z-index: 2;
+}
+
+.canvas-instructions {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #9ca3af;
+}
+
+.canvas-instructions i {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.canvas-instructions p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Workflow Nodes on Canvas */
+.workflow-node {
+  position: absolute;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 200px;
+  max-width: 280px;
+  cursor: move;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.workflow-node:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  border-color: #3b82f6;
+}
+
+.workflow-node.selected {
+  border-color: #3b82f6;
+  border-width: 2px;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.workflow-node .node-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.workflow-node .node-icon {
+  font-size: 20px;
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.workflow-node .node-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+  margin: 0;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.workflow-node .node-description {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 4px 0 0 0;
+  line-height: 1.5;
+}
+
+.workflow-node .node-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.workflow-node .btn-node-action {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #6b7280;
+  transition: all 0.15s;
+}
+
+.workflow-node .btn-node-action:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+.workflow-node .btn-node-action.btn-danger {
+  color: #ef4444;
+  border-color: #fecaca;
+}
+
+.workflow-node .btn-node-action.btn-danger:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+/* Connection Points */
+.connection-point {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #3b82f6;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 3;
+  transition: all 0.15s ease;
+}
+
+.connection-point.input {
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.connection-point.output {
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.connection-point:hover {
+  background: #2563eb;
+  transform: scale(1.4) translateY(-50%);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+/* SVG Connection Lines */
+.connection-line {
+  stroke: #94a3b8;
+  stroke-width: 2;
+  fill: none;
+  transition: all 0.2s ease;
+}
+
+.connection-line:hover {
+  stroke: #3b82f6;
+  stroke-width: 2.5;
+}
+
+/* Right Sidebar - Configuration & Execution */
+.col-md-3 {
+  height: 100%;
+  overflow-y: auto;
+  background: #ffffff;
+  border-left: 1px solid #e5e7eb;
+  padding: 0;
+}
+
+.nav-tabs {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0 16px;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-tabs .nav-link {
+  color: #6b7280;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  background: transparent;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #111827;
+  border-bottom-color: #e5e7eb;
+}
+
+.nav-tabs .nav-link.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+  background: transparent;
+}
+
+.tab-content {
+  padding: 0;
+}
+
+.tab-pane {
+  padding: 16px;
+}
+
+.tab-pane h6 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.tab-pane .form-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.tab-pane .form-control,
+.tab-pane .form-select {
+  font-size: 13px;
+  border-color: #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.tab-pane .form-control:focus,
+.tab-pane .form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.tab-pane .btn {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+#nodeConfig,
+#executionResults,
+#executionStatus {
+  background: transparent;
+  padding: 0;
+  margin-top: 0;
+}
+
+#statusList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#statusList li {
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  background: #f9fafb;
+  border-radius: 6px;
+  border-left: 3px solid #3b82f6;
+  font-size: 12px;
+  color: #374151;
+}
+
+#statusList li.completed {
+  border-left-color: #10b981;
+  background: #f0fdf4;
+}
+
+#statusList li.failed {
+  border-left-color: #ef4444;
+  background: #fef2f2;
+}
+
+/* Drag and Drop States */
+.dragging {
+  opacity: 0.5;
+}
+
+.drop-zone {
+  border: 2px dashed #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .node-palette {
+    height: auto;
+    max-height: 200px;
+  }
+
+  .workflow-canvas {
+    height: 400px;
+  }
+
+  .col-md-3 {
+    height: auto;
+  }
+}
+
+/* Scrollbar Styling */
+.node-palette::-webkit-scrollbar,
+.col-md-3::-webkit-scrollbar,
+.workflow-canvas::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.node-palette::-webkit-scrollbar-track,
+.col-md-3::-webkit-scrollbar-track,
+.workflow-canvas::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.node-palette::-webkit-scrollbar-thumb,
+.col-md-3::-webkit-scrollbar-thumb,
+.workflow-canvas::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+.node-palette::-webkit-scrollbar-thumb:hover,
+.col-md-3::-webkit-scrollbar-thumb:hover,
+.workflow-canvas::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: content}">
+<div>
+    <h1>Execution Result</h1>
+    <div class="progress mb-3">
+        <div class="progress-bar" role="progressbar" th:style="'width:' + ${result.progress} + '%'" th:text="${result.progress} + '%'">0%</div>
+    </div>
+
+    <div class="accordion" id="steps">
+        <div class="accordion-item" th:each="entry : ${result.nodeOutputs}">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" th:attr="data-bs-target='#c' + ${entry.key}">
+                    Node <span class="ms-1" th:text="${entry.key}"></span>
+                </button>
+            </h2>
+            <div class="accordion-collapse collapse" th:id="${'c' + entry.key}" data-bs-parent="#steps">
+                <div class="accordion-body"><pre th:text="${entry.value}"></pre></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-body mt-3">
+        <h5>Final Output</h5>
+        <pre th:text="${result.finalOutput}">No output</pre>
+    </div>
+
+    <a class="btn btn-secondary mt-3" th:href="@{'/workflows/' + ${workflowId} + '/execute'}">Run Again</a>
+</div>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Execute Workflow - FlowForge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" th:href="@{/}">
+        <i class="fas fa-project-diagram"></i> FlowForge
+      </a>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h2><i class="fas fa-play-circle"></i> Execute Workflow</h2>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5 class="card-title">Input</h5>
+        <div class="mb-3">
+          <label for="inputData" class="form-label">Enter your input or question:</label>
+          <textarea class="form-control" id="inputData" rows="5"
+            placeholder="Type your text or question here..."></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="sessionId" class="form-label">Session ID (optional):</label>
+          <input type="text" class="form-control" id="sessionId" placeholder="Leave empty for new session">
+        </div>
+
+        <button class="btn btn-primary btn-lg" onclick="executeWorkflow()">
+          <i class="fas fa-play"></i> Run Workflow
+        </button>
+      </div>
+    </div>
+
+    <div id="executionResult" class="mt-4" style="display:none;">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h5><i class="fas fa-check-circle"></i> Execution Result</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <strong>Status:</strong> <span id="resultStatus" class="badge"></span>
+          </div>
+          <div class="mb-3">
+            <strong>Current Node:</strong> <span id="resultCurrentNode"></span>
+          </div>
+          <div class="mb-3">
+            <strong>Output:</strong>
+            <pre id="resultOutput" class="bg-light p-3 rounded"></pre>
+          </div>
+          <div id="errorSection" style="display:none;">
+            <strong>Error:</strong>
+            <div class="alert alert-danger" id="resultError"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loadingSpinner" class="text-center mt-4" style="display:none;">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2">Executing workflow...</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script th:inline="javascript">
+    const workflowId = /*[[${workflowId}]]*/ 0;
+
+    function executeWorkflow() {
+      const inputData = document.getElementById('inputData').value;
+      const sessionId = document.getElementById('sessionId').value;
+
+      if (!inputData.trim()) {
+        alert('Please enter some input data');
+        return;
+      }
+
+      document.getElementById('loadingSpinner').style.display = 'block';
+      document.getElementById('executionResult').style.display = 'none';
+
+      fetch('/executions/run', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          workflowId: workflowId,
+          inputData: inputData,
+          sessionId: sessionId || null
+        })
+      })
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('loadingSpinner').style.display = 'none';
+          displayResult(data);
+        })
+        .catch(error => {
+          document.getElementById('loadingSpinner').style.display = 'none';
+          alert('Error executing workflow: ' + error);
+        });
+    }
+
+    function displayResult(execution) {
+      document.getElementById('executionResult').style.display = 'block';
+
+      const statusBadge = document.getElementById('resultStatus');
+      statusBadge.textContent = execution.status;
+      statusBadge.className = 'badge ' +
+        (execution.status === 'COMPLETED' ? 'bg-success' :
+          execution.status === 'FAILED' ? 'bg-danger' : 'bg-warning');
+
+      document.getElementById('resultCurrentNode').textContent = execution.currentNode || 'N/A';
+      document.getElementById('resultOutput').textContent = execution.outputData || 'No output';
+
+      if (execution.errorMessage) {
+        document.getElementById('errorSection').style.display = 'block';
+        document.getElementById('resultError').textContent = execution.errorMessage;
+      } else {
+        document.getElementById('errorSection').style.display = 'none';
+      }
+    }
+  </script>
+</body>
+
+</html>

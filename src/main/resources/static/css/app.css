@@ -1,0 +1,4 @@
+body { background: #f8f9fa; }
+.workflow-canvas { min-height: 400px; background: #fff; border: 1px dashed #ccc; padding: 10px; }
+.node { cursor: move; }
+pre { white-space: pre-wrap; }

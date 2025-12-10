@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: content}">
+<div>
+    <h1>Execute Workflow <span th:text="${workflow.name}"></span></h1>
+    <form th:action="@{'/workflows/' + ${workflow.id} + '/execute'}" method="post" class="card card-body">
+        <label>Input Text</label>
+        <textarea name="input" class="form-control" rows="6" placeholder="Enter input text or leave blank to use INPUT node default"></textarea>
+        <button class="btn btn-success mt-3">Run</button>
+    </form>
+</div>
+</html>

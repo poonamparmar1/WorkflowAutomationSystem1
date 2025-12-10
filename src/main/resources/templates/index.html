@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowForge - Workflow Automation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link th:href="@{/css/flowforge.css}" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Top Navigation Bar -->
+  <nav class="top-navbar">
+    <div class="navbar-content">
+      <div class="navbar-left">
+        <div class="logo">
+          <i class="fas fa-project-diagram"></i>
+          <span>FlowForge</span>
+        </div>
+      </div>
+      <div class="navbar-center">
+        <div class="workflow-tabs">
+          <button class="workflow-tab active" data-type="ingestion">
+            Ingestion Workflow
+          </button>
+          <button class="workflow-tab" data-type="query">
+            Query Workflow
+          </button>
+        </div>
+      </div>
+      <div class="navbar-right">
+        <button class="btn-save" onclick="saveWorkflow()">
+          <i class="fas fa-save"></i> Save Workflow
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="main-container">
+    <!-- Left Sidebar - Nodes Palette -->
+    <div class="left-sidebar">
+      <div class="sidebar-header">
+        <h3>Nodes</h3>
+      </div>
+      <div class="nodes-list">
+        <div class="node-item" draggable="true" data-node-type="INPUT">
+          <div class="node-item-icon">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+          <div class="node-item-content">
+            <div class="node-item-title">Input</div>
+            <div class="node-item-desc">Provide text or a file</div>
+          </div>
+        </div>
+
+        <div class="node-item" draggable="true" data-node-type="STORE">
+          <div class="node-item-icon">
+            <i class="fas fa-database"></i>
+          </div>
+          <div class="node-item-content">
+            <div class="node-item-title">Store</div>
+            <div class="node-item-desc">Save content to a KB</div>
+          </div>
+        </div>
+
+        <div class="node-item" draggable="true" data-node-type="RAG">
+          <div class="node-item-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <div class="node-item-content">
+            <div class="node-item-title">RAG</div>
+            <div class="node-item-desc">Query a KB for answers</div>
+          </div>
+        </div>
+
+        <div class="node-item" draggable="true" data-node-type="MEMORY">
+          <div class="node-item-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <div class="node-item-content">
+            <div class="node-item-title">Memory</div>
+            <div class="node-item-desc">Remembers conversation</div>
+          </div>
+        </div>
+
+        <div class="node-item" draggable="true" data-node-type="OUTPUT">
+          <div class="node-item-icon">
+            <i class="fas fa-arrow-left"></i>
+          </div>
+          <div class="node-item-content">
+            <div class="node-item-title">Output</div>
+            <div class="node-item-desc">Displays final result</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Canvas - Workflow Builder -->
+    <div class="center-canvas">
+      <svg id="connectionsSvg" class="connections-layer"></svg>
+      <div class="canvas-content" id="canvasContent">
+        <div class="canvas-empty-state" id="emptyState">
+          <i class="fas fa-hand-pointer"></i>
+          <p>Drag nodes from the left to build your workflow</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar - Configure & Execute -->
+    <div class="right-sidebar">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" data-tab="configure">Configure</button>
+        <button class="sidebar-tab" data-tab="run">Run</button>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Configure Tab -->
+        <div class="tab-panel active" id="configurePanel">
+          <div class="panel-header">
+            <h3>Configuration</h3>
+          </div>
+          <div class="panel-body" id="nodeConfigContent">
+            <div class="empty-message">
+              Select a node on the canvas to see its configuration options here.
+            </div>
+          </div>
+        </div>
+
+        <!-- Run Tab -->
+        <div class="tab-panel" id="runPanel">
+          <div class="panel-header">
+            <h3>Execute & Review</h3>
+          </div>
+          <div class="panel-body">
+            <div class="input-section">
+              <label>Ask a question...</label>
+              <textarea id="executionInput" placeholder="Enter your input or question here" rows="4"></textarea>
+            </div>
+
+            <button class="btn-run" onclick="runWorkflow()">
+              <i class="fas fa-play"></i> Run Workflow
+            </button>
+
+            <div class="results-section">
+              <h4>Results</h4>
+              <div id="executionResults" class="results-content">
+                <div class="empty-message">Results will appear here after execution</div>
+              </div>
+            </div>
+
+            <div class="status-section">
+              <h4>Execution Status</h4>
+              <ul id="executionStatus" class="status-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script th:src="@{/js/flowforge.js}"></script>
+</body>
+
+</html>
