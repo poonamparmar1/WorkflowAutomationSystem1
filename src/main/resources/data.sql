@@ -26,10 +26,10 @@ VALUES
 (8, 2, 'OUTPUT', 4, 'Display Answer', '{"format": "text"}');
 
 -- Sample Knowledge Base Content
-INSERT INTO knowledge_chunks (id, content, source_file, chunk_index, created_at)
+INSERT INTO knowledge_chunks (content, source_file, chunk_index, created_at)
 VALUES
-(1, 'Spring Boot is a Java-based framework used to create stand-alone, production-grade Spring applications. It simplifies the development process by providing default configurations and embedded servers.', 'spring-boot-intro.txt', 0, NOW()),
-(2, 'Thymeleaf is a modern server-side Java template engine for web and standalone environments. It is designed to process HTML, XML, JavaScript, CSS and even plain text.', 'thymeleaf-intro.txt', 0, NOW()),
-(3, 'RAG (Retrieval-Augmented Generation) is a technique that combines information retrieval with text generation. It retrieves relevant documents and uses them as context for generating responses.', 'rag-explanation.txt', 0, NOW()),
-(4, 'MySQL is an open-source relational database management system. It is widely used for web applications and is a central component of the LAMP stack.', 'mysql-intro.txt', 0, NOW()),
-(5, 'Bootstrap is a free and open-source CSS framework for responsive web design. It contains HTML, CSS and JavaScript-based design templates for typography, forms, buttons, navigation and other interface components.', 'bootstrap-intro.txt', 0, NOW());
+('Spring Boot is a Java-based framework used to create stand-alone, production-grade Spring applications. It simplifies the development process by providing default configurations and embedded servers.', 'spring-boot-intro.txt', 0, NOW()),
+('Thymeleaf is a modern server-side Java template engine for web and standalone environments. It is designed to process HTML, XML, JavaScript, CSS and even plain text.', 'thymeleaf-intro.txt', 0, NOW()),
+('RAG (Retrieval-Augmented Generation) is a technique that combines information retrieval with text generation. It retrieves relevant documents and uses them as context for generating responses.', 'rag-explanation.txt', 0, NOW()),
+('MySQL is an open-source relational database management system. It is widely used for web applications and is a central component of the LAMP stack.', 'mysql-intro.txt', 0, NOW()),
+('Bootstrap is a free and open-source CSS framework for responsive web design. It contains HTML, CSS and JavaScript-based design templates for typography, forms, buttons, navigation and other interface components.', 'bootstrap-intro.txt', 0, NOW());

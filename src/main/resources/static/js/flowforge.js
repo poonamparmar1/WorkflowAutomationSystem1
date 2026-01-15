@@ -1,4 +1,4 @@
-// FlowForge - Unified Single Page Application
+// WorkflowAutomationSystem - Unified Single Page Application
 
 let nodes = [];
 let selectedNode = null;
@@ -301,7 +301,7 @@ function saveWorkflow() {
 
   const workflowData = {
     name: currentWorkflowType === 'ingestion' ? 'Ingestion Workflow' : 'Query Workflow',
-    description: 'Created from FlowForge',
+    description: 'Created from WorkflowAutomationSystem',
     workflowType: currentWorkflowType
   };
 
