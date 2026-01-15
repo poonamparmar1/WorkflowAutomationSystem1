@@ -44,8 +44,6 @@ Once the application starts, open your browser and navigate to:
 - **Main Application**: http://localhost:8080
 - **H2 Database Console**: http://localhost:8080/h2-console
   - JDBC URL: `jdbc:h2:mem:workflow_db`
-  - Username: (leave empty)
-  - Password: (leave empty)
 
 ## Features
 
